@@ -1,107 +1,128 @@
 #include <iostream>
 using namespace std;
-class Queue
-{
+
+class Queue {
     int *arr;
     int front, rare;
     int size;
 
 public:
-    Queue(int n)
-    {
+    Queue(int n) {
         arr = new int[n];
-        int front = -1;
-        int rare = -1;
-        int size = n;
+        front = -1;
+        rare = -1;
+        size = n;
     }
-    // check if queue is empty
-    bool isempty()
-    {
+
+    bool isempty() {
         return front == -1;
     }
-    // check if queue is full
-    bool isfull()
-    {
+
+    bool isfull() {
         return rare == size - 1;
     }
-    // push element in queue in end
-    void push(int n)
-    {
-        if (isempty())
-        {
-            front = 0;
-            rare = 0;
-            arr[0] = n;
-            return;
-    }else if (isfull())
-        {
-            cout << "QUEUE IS OVER FLOW CANT ADD " << endl;
+
+    void push(int n) {
+        if (isfull()) {
+            cout << "QUEUE OVERFLOW! Cannot add.\n";
             return;
         }
-        
-        else
-        {
 
-            rare = rare + 1;
-            arr[rare] = n;
-            cout<< "element added to queue: "<< endl;
+        if (isempty()) {  
+            front = rare = 0;
+        } 
+        else {
+            rare++;
+        }
+
+        arr[rare] = n;
+        cout << "Element added to queue.\n";
+    }
+
+    void pop() {
+        if (isempty()) {
+            cout << "QUEUE UNDERFLOW!\n";
+            return;
+        }
+
+        cout << "Popped: " << arr[front] << endl;
+
+        if (front == rare) {
+            // queue became empty
+            front = rare = -1;
+        } 
+        else {
+            front++;
         }
     }
 
-    // pop element from front
-    void pop(int n)
-    {
+    void showfront() {
+        if (isempty()) {
+            cout << "Queue is empty.\n";
+            return;
+        }
+        cout << "Element at front: " << arr[front] << endl;
+    }
 
-        if (isempty())
-        {
-            cout << "QUEUE IS UNDERFLOW" << endl;
+    void display() {
+        if (isempty()) {
+            cout << "QUEUE IS EMPTY\n";
+            return;
         }
-        else if (front == rare)
-        {
-            cout << "popped" << arr[front] << endl;
-            front = -1;
-            rare = -1;
+        cout << "Queue elements: ";
+        for (int i = front; i <= rare; i++) {
+            cout << arr[i] << " ";
         }
-        else
-        {
-            cout << "poped" << arr[front] << endl;
-            front = +front + 1;
-            arr[front] = n;
-        }
-    }
-    void showfront()
-    {
-        if (isempty())
-        {
-            cout << "NO element to show"<<endl;
-        }else 
-        {
-        cout << "element at front" << arr[front] << endl;
-        }
-    }
-    
-
-    void display(int n)
-    { 
-    if (isempty()) {
-        cout << "QUEUE IS EMPTY" << endl;
-        return;
-    }
-    for (int i = front; i <= rare; ++i) {
-        cout << "ELEMENTS IN ARRAY ARE : " << arr[i] << endl;
-    }
-    
+        cout << endl;
     }
 };
 
-int main(){ 
+int main() {
+    int size;
+    cout << "Enter size of queue: ";
+    cin >> size;
 
-Queue q(5);
-q.push(5);
-q.push(10);
-q.push(15);
-q.push(20);
+    Queue q(size);
 
-cout<<q.showfront()<<endl;
+    int choice, value;
 
+    while (true) {
+        cout << "\n===== QUEUE MENU =====\n";
+        cout << "1. Push\n";
+        cout << "2. Pop\n";
+        cout << "3. Show Front\n";
+        cout << "4. Display Queue\n";
+        cout << "5. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "Enter value to push: ";
+                cin >> value;
+                q.push(value);
+                break;
+
+            case 2:
+                q.pop();
+                break;
+
+            case 3:
+                q.showfront();
+                break;
+
+            case 4:
+                q.display();
+                break;
+
+            case 5:
+                cout << "Exiting...\n";
+                return 0;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+    }
+
+    return 0;
 }
