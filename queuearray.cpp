@@ -22,7 +22,7 @@ public:
     // check if queue is full
     bool isfull()
     {
-        return rare = size - 1;
+        return rare == size - 1;
     }
     // push element in queue in end
     void push(int n)
@@ -33,17 +33,18 @@ public:
             rare = 0;
             arr[0] = n;
             return;
-        }
-        else if (isfull())
+    }else if (isfull())
         {
             cout << "QUEUE IS OVER FLOW CANT ADD " << endl;
             return;
         }
+        
         else
         {
 
             rare = rare + 1;
             arr[rare] = n;
+            cout<< "element added to queue: "<< endl;
         }
     }
 
@@ -82,10 +83,25 @@ public:
 
     void display(int n)
     { 
-    for (size n= 0; n< size; n++)
-    {
-        cout<<"ELEMENTS IN ARRAY ARE : " <<arr[n] <<endl;
+    if (isempty()) {
+        cout << "QUEUE IS EMPTY" << endl;
+        return;
+    }
+    for (int i = front; i <= rare; ++i) {
+        cout << "ELEMENTS IN ARRAY ARE : " << arr[i] << endl;
     }
     
     }
 };
+
+int main(){ 
+
+Queue q(5);
+q.push(5);
+q.push(10);
+q.push(15);
+q.push(20);
+
+cout<<q.showfront()<<endl;
+
+}
